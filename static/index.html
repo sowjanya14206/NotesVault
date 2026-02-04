@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                style="margin-right: 0.5rem;">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            MyNotes
+        </div>
+        <div class="search-bar">
+            <input type="text" id="search-input" class="search-input" placeholder="Search notes...">
+        </div>
+        <div class="header-actions">
+            <!-- <span id="user-display"></span> -->
+            <button id="logout-btn" class="btn btn-secondary">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div id="notes-grid" class="notes-grid">
+            <!-- Notes will be injected here via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" style="display: none; text-align: center; margin-top: 4rem;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📝</div>
+            <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">No notes yet</h3>
+            <p style="color: var(--text-secondary);">Click the + button to create your first note.</p>
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button id="add-note-btn" class="fab" aria-label="Add Note">
+        +
+    </button>
+
+    <!-- Modal -->
+    <div id="note-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title" class="note-title" style="margin:0; font-size: 1.5rem;">New Note</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="note-form">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" name="title" class="form-input" required placeholder="Note title">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Content</label>
+                    <textarea name="content" class="form-textarea" required
+                        placeholder="Write your note here..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" id="delete-note" class="btn btn-danger"
+                        style="display: none; width: auto;">Delete</button>
+                    <div style="flex: 1;"></div>
+                    <button type="button" id="cancel-note" class="btn btn-secondary"
+                        style="width: auto;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="width: auto;">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
